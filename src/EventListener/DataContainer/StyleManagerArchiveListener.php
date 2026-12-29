@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Oveleon\ContaoComponentStyleManager\EventListener\DataContainer;
 
+use Contao\CoreBundle\DataContainer\RecordLabel;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\Database;
 use Contao\DataContainer;
@@ -47,14 +48,17 @@ readonly class StyleManagerArchiveListener
     }
 
     #[AsCallback(table: 'tl_style_manager_archive', target: 'list.label.label')]
-    public function addIdentifierInfo($row, $label)
+    public function addIdentifierInfo(array $row, string $label): string|RecordLabel
     {
+        $usesOutputEncoding = class_exists(RecordLabel::class);
+        $label = $usesOutputEncoding ? $label : StringUtil::specialchars($label);
+
         if ($row['identifier'])
         {
-            $label .= sprintf('<span style="color:#999;padding-left:3px">[%s]</span>', $row['identifier']);
+            $label .= sprintf('<span style="color:#999;padding-left:3px">[%s]</span>', StringUtil::specialchars($row['identifier']));
         }
 
-        return $label;
+        return $usesOutputEncoding ? RecordLabel::fromHtml($label) : $label;
     }
 
     #[AsCallback(table: 'tl_style_manager_archive', target: 'list.global_operations.import.button')]

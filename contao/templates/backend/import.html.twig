@@ -45,11 +45,11 @@
                                 %}
                                 <fieldset{{ fieldset_attributes }}>
                                     <legend class="sm-hl-container">
-                                        <input type="checkbox" name="archives[]" id="{{ archiveAlias }}" class="tl_checkbox" value="{{ archiveAlias }}" onclick="Backend.toggleCheckboxGroup(this,'group_{{ archiveAlias }}')"/>
-                                        <label for="{{ archiveAlias }}" class="sm-groupHeadline">{{ archive.archive.title|default(archiveAlias)|raw }}
+                                        <input type="checkbox" name="archives[]" id="{{ archiveAlias }}" class="tl_checkbox" value="{{ archiveAlias }}" onclick="Backend.toggleCheckboxGroup(this, this.closest('fieldset').id)"/>
+                                        <label for="{{ archiveAlias }}" class="sm-groupHeadline">{{ archive.archive.title|default(archiveAlias) }}
                                             {%- if archive.archive.groupAlias is defined %}
                                                 <span class="sm-groupAlias">
-                                                    {{ '(' ~ archive.archive.groupAlias|raw ~ ')' }}
+                                                    {{ '(' ~ archive.archive.groupAlias ~ ')' }}
                                                 </span>
                                             {% endif -%}
                                         </label>
@@ -57,8 +57,8 @@
                                     <div class="children">
                                         {% for groupAlias, child in archive.children %}
                                             <div class="child">
-                                                <input type="checkbox" name="groups[]" id="{{ groupAlias }}" class="tl_checkbox" value="{{ groupAlias }}" onclick="document.getElementById('{{ archiveAlias }}').checked = true;"/>
-                                                <label for="{{ groupAlias }}">{{ child.title|raw }} <span class="sm-childAlias">({{ child.alias|raw }})</span></label>
+                                                <input type="checkbox" name="groups[]" id="{{ groupAlias }}" class="tl_checkbox" value="{{ groupAlias }}" onclick="this.closest('fieldset').querySelector('legend input').checked = true;"/>
+                                                <label for="{{ groupAlias }}">{{ child.title }} <span class="sm-childAlias">({{ child.alias }})</span></label>
                                             </div>
                                         {% endfor %}
                                     </div>

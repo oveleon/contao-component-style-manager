@@ -12,6 +12,7 @@ namespace Oveleon\ContaoComponentStyleManager\StyleManager;
 
 use Contao\Backend;
 use Contao\CoreBundle\DataContainer\PaletteManipulator;
+use Contao\CoreBundle\DataContainer\RecordLabel;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\DataContainer;
 use Contao\StringUtil;
@@ -415,9 +416,9 @@ class StyleManager
     }
 
     #[AsCallback(table: 'tl_form_field', target: 'list.label.label')]
-    public function listFormFields(array $arrRow): array
+    public function listFormFields(array $arrRow): array|RecordLabel
     {
-        $arrStyles = StringUtil::deserialize($arrRow['styleManager']);
+        $arrStyles = StringUtil::deserialize($arrRow['styleManager'] ?? null);
         $arrRow['styleManager'] = new Styles($arrStyles[StyleManager::VARS_KEY] ?? null);
 
         $formField = new \tl_form_field();

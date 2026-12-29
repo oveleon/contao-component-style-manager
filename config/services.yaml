@@ -7,3 +7,10 @@ services:
     Oveleon\ContaoComponentStyleManager\:
         resource: '../src/'
         exclude: '../src/{Model,DependencyInjection,Event}'
+
+    Oveleon\ContaoComponentStyleManager\Migration\Contao6\ArchiveDescriptionMigration:
+        decorates: 'contao.migration.version_600.output_encoding'
+        decoration_on_invalid: ignore
+        autoconfigure: false
+        arguments:
+            $inner: '@.inner'

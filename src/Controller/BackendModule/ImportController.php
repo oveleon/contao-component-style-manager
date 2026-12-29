@@ -70,21 +70,21 @@ class ImportController extends AbstractBackendController
         // Get current request
         $request = $this->requestStack->getCurrentRequest();
 
-        $partial = !!$request->get('import_partial');
+        $partial = $request->request->getBoolean('import_partial');
         $configs = null;
 
-        switch ($request->get('FORM_SUBMIT'))
+        switch ($request->request->get('FORM_SUBMIT'))
         {
             case 'style_manager_import':
                 $configs = $this->importByFileUploader($objUploader, $partial);
                 break;
 
             case 'style_manager_import_partial':
-                $this->importPartial($request->get('files'), $request->get('archives'), $request->get('groups'));
+                $this->importPartial($request->request->all('files'), $request->request->all('archives'), $request->request->all('groups'));
                 break;
 
             case 'style_manager_import_bundle':
-                if (!$files = $request->get('bundleFiles'))
+                if (!$files = $request->request->all('bundleFiles'))
                 {
                     Message::addError($this->translator->trans('ERR.all_fields', [], 'contao_default'));
 

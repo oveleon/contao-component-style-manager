@@ -37,6 +37,9 @@ $GLOBALS['TL_DCA']['tl_style_manager'] = [
             'disableGrouping'    => true,
             'child_record_class' => 'no_padding'
         ],
+        'label' => [
+            'fields' => ['title'],
+        ],
         'operations' => [
             'edit',
             'copy',

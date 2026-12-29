@@ -143,7 +143,7 @@ final class Config
                     $bundleName = 'vendor';
                 }
 
-                $arrBundleConfigs[basename($strRelPath) . ' <b>(' . $bundleName . ')</b>'] = str_replace($projectDir, '', $strRelPath);
+                $arrBundleConfigs[htmlspecialchars(basename($strRelPath)) . ' <b>(' . htmlspecialchars($bundleName) . ')</b>'] = str_replace($projectDir, '', $strRelPath);
             }
         }
 
@@ -151,7 +151,7 @@ final class Config
         {
             foreach ($projectTemplates as $template)
             {
-                $arrBundleConfigs[basename($template) . ' <b>(/'. dirname(StringUtil::striprootdir($template)) .')</b>'] = str_replace($projectDir, '', $template);
+                $arrBundleConfigs[htmlspecialchars(basename($template)) . ' <b>(/' . htmlspecialchars(dirname(StringUtil::striprootdir($template))) . ')</b>'] = str_replace($projectDir, '', $template);
             }
         }
 

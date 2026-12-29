@@ -11,9 +11,11 @@ declare(strict_types=1);
 namespace Oveleon\ContaoComponentStyleManager\EventListener\DataContainer;
 
 use Contao\Controller;
+use Contao\CoreBundle\DataContainer\RecordLabel;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\Database;
 use Contao\DataContainer;
+use Contao\StringUtil;
 use Contao\System;
 use Oveleon\ContaoComponentStyleManager\Model\StyleManagerArchiveModel;
 
@@ -38,19 +40,19 @@ class StyleManagerListener
         }
     }
 
-    #[AsCallback(table: 'tl_style_manager', target: 'list.sorting.child_record')]
-    public function listGroupRecords(array $row): string
+    #[AsCallback(table: 'tl_style_manager', target: 'list.label.label')]
+    public function listGroupRecords(array $row): string|RecordLabel
     {
         $arrExtends = null;
-        $label = $row['title'];
+        $label = StringUtil::specialchars($row['title']);
 
         if ($row['passToTemplate'])
         {
             $parent = StyleManagerArchiveModel::findById($row['pid']);
 
             $label = vsprintf('<span class="sm_list_token var" title="$this->styleManager->get(\'%s\', [\'%s\'])">$</span> %s', [
-                $parent->identifier,
-                $row['alias'],
+                StringUtil::specialchars($parent->identifier ?? ''),
+                StringUtil::specialchars($row['alias']),
                 $label
             ]);
         }
@@ -61,18 +63,18 @@ class StyleManagerListener
 
         foreach ($row as $field => $value)
         {
-            if (str_starts_with($field, 'extend') && !!$value)
+            if (str_starts_with($field, 'extend') && $value && isset($GLOBALS['TL_LANG']['tl_style_manager'][$field][0]))
             {
-                $arrExtends[] = &$GLOBALS['TL_LANG']['tl_style_manager'][ $field ][0];
+                $arrExtends[] = $GLOBALS['TL_LANG']['tl_style_manager'][$field][0];
             }
         }
 
         if ($arrExtends !== null)
         {
-            $label .= sprintf('<span style="color:#999;padding-left:3px">[%s]</span>', implode(", ", $arrExtends));
+            $label .= sprintf('<span style="color:#999;padding-left:3px">[%s]</span>', StringUtil::specialchars(implode(', ', $arrExtends)));
         }
 
-        return $label;
+        return class_exists(RecordLabel::class) ? RecordLabel::fromHtml($label) : $label;
     }
 
     #[AsCallback(table: 'tl_style_manager', target: 'fields.alias.save')]
